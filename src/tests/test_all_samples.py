@@ -1,6 +1,8 @@
 import os
+import re
 import shutil
 from glob import glob
+from pathlib import Path
 
 from src.tests.utils import run_entry_point, setup_mocker_patches
 
@@ -37,8 +39,12 @@ def extract_sample_outputs(output_dir):
     sample_outputs = {}
     for _dir, _subdir, _files in os.walk(output_dir):
         for file in glob(os.path.join(_dir, EXT)):
-            relative_path = os.path.relpath(file, output_dir)
-            sample_outputs[relative_path] = read_file(file)
+            relative_path = Path(file).relative_to(output_dir).as_posix()
+            # Ignore only the local hour suffix produced by the frozen timestamp.
+            relative_path = re.sub(
+                r"Results_\d{2}(?:AM|PM)\.csv$", "Results.csv", relative_path
+            )
+            sample_outputs[relative_path] = read_file(file).replace("\\", "/")
     return sample_outputs
 
 

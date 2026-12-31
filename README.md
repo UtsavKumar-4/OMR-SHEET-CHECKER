@@ -4,7 +4,40 @@ Python and OpenCV application for reading filled Optical Mark Recognition (OMR)
 sheets, extracting marked answers, evaluating them against answer keys, and
 exporting CSV results.
 
-## Features
+## Start the web dashboard
+
+Windows: Install Python 3.11 or 3.12, extract the entire project ZIP, then
+double-click **Start Dashboard.bat**. The first launch downloads dependencies
+into a dedicated virtual environment. Keep the terminal open during use.
+On any platform, you can instead use these commands in a new virtual environment:
+
+```sh
+python -m pip install -r requirements.web.txt
+python dashboard.py
+```
+
+Visit **http://127.0.0.1:5050** and click **Try a sample** to process a real
+five-question scan without saving a record. Stop the server with Ctrl+C.
+
+1. Select 50 or 100 questions and download the matching blank form and CSV.
+   Print the full form. Use a dark pen and keep the four squares and top bar visible.
+   For the 5 and 11 question demo layouts, follow the sample scan instead.
+2. Fill every CSV row with one answer, for example `q1,A` then `q2,D`.
+   Save as UTF-8 CSV. Use A–D (A–E for the 5-question sample).
+3. Enter the student name, unique roll number and exam. Upload one upright
+   JPG, PNG or single-page PDF and the key (16 MB combined, 20 MP per image).
+4. Calculate and check detections before saving. Each exact match earns 1.
+   Blank, multiple and wrong answers earn 0. These rules apply to the dashboard.
+   Use the CLI below for custom templates or weighted marking schemes.
+5. Search Student history by roll, name or exam. Excel and PDF reports include
+   the reviewed answers, key, and verdicts. Use Latin text for PDF names.
+
+The dashboard is for one trusted local user. It has no sign-in or public hosting.
+Results and keys are stored in `instance/results.sqlite3`, excluded from Git.
+Keep that file private and back it up before moving the project. Uploaded scans
+are not retained. The average is the mean of attempt percentages.
+
+## Command-line features
 
 - Process scanned sheets, mobile photos and supported PDF inputs.
 - Define custom bubble layouts using JSON templates.
@@ -83,7 +116,7 @@ the headless package for automated tests.
 
 ## License and credits
 
-This project is a fork of
+This project is based on
 [OMRChecker](https://github.com/Udayraj123/OMRChecker), originally created by
 Udayraj Deshmukh and other contributors. It is distributed under the
 [MIT License](LICENSE). See [Contributors.md](Contributors.md) for contributors.

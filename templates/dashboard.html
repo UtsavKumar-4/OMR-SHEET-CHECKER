@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OMR Sheet Checker</title>
+  <link rel="stylesheet" href="/static/dashboard.css" />
+  <header>
+    <div class="wrap bar">
+      <strong class="brand"><i aria-hidden="true"></i>OMR Sheet Checker</strong>
+      <nav>
+        <button id="home" class="active">Dashboard</button
+        ><button id="history">Student history</button>
+      </nav>
+      <span class="local">Local workspace</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="overview">
+      <h1>Exam dashboard</h1>
+      <div class="metrics">
+        <article>Sheets graded<b id="count">0</b></article>
+        <article>Students<b id="students">0</b></article>
+        <article>Average score<b id="average">—</b></article>
+      </div>
+      <form id="grade">
+        <div class="top">
+          <h2>Grade a sheet</h2>
+          <button type="button" class="link" id="demo">Try a sample</button>
+        </div>
+        <div class="grid">
+          <label
+            >Student name<input
+              name="name"
+              required
+              maxlength="70"
+              placeholder="Full name"
+          /></label>
+          <label
+            >Roll number<input
+              name="roll"
+              required
+              maxlength="70"
+              placeholder="e.g. 24A047"
+          /></label>
+          <label
+            >Exam<input
+              name="exam"
+              required
+              maxlength="70"
+              placeholder="e.g. Physics midterm"
+          /></label>
+          <label
+            >Sheet layout<select name="layout" id="layout">
+              <option value="50">50 questions · A–D</option>
+              <option value="100">100 questions · A–D</option>
+              <option value="5">5 questions · Sample 2</option>
+              <option value="11">11 questions · Sample 4</option>
+            </select></label
+          >
+        </div>
+        <div class="uploads">
+          <div>
+            <label class="drop"
+              ><input
+                type="file"
+                required
+                name="sheet"
+                accept=".jpg,.jpeg,.png,.pdf"
+              /><span>↑</span><strong>Upload OMR sheet</strong
+              ><small>JPG, PNG or single-page PDF</small></label
+            ><a id="sheetLink" href="/form/50">Download blank sheet ↓</a>
+          </div>
+          <div>
+            <label class="drop"
+              ><input type="file" required name="key" accept=".csv" /><span
+                >✓</span
+              ><strong>Upload answer key</strong
+              ><small>CSV · one row per question, e.g. q1,A</small></label
+            ><a id="keyLink" href="/key/50">Download CSV template ↓</a>
+          </div>
+        </div>
+        <div class="bottom">
+          <small>Use the matching layout. Keep all four corners visible.</small
+          ><button class="primary" id="check">Calculate result →</button>
+        </div>
+      </form>
+      <section id="review" hidden class="panel">
+        <div class="top">
+          <h2 id="score"></h2>
+          <button id="back" class="link">Edit inputs</button>
+        </div>
+        <p id="detail"></p>
+        <p id="notice"></p>
+        <div class="answers" id="answers"></div>
+        <div class="bottom">
+          <small
+            >1 point per match. Wrong, blank and multiple marks score
+            zero.</small
+          ><button id="save" class="primary">Save result</button>
+        </div>
+      </section>
+    </section>
+    <div role="alert" id="message"></div>
+    <section id="records" class="panel">
+      <div class="top">
+        <h2 id="heading">Recent results</h2>
+        <button class="link" id="all">View all →</button>
+      </div>
+      <input
+        type="search"
+        hidden
+        id="search"
+        placeholder="Search by student name, roll number or exam"
+        aria-label="Search results"
+      />
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Student / Roll no.</th>
+              <th>Exam</th>
+              <th>Date</th>
+              <th>Score</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty">
+        No results yet. Save your first graded sheet to see it here.
+      </p>
+    </section>
+  </main>
+  <script src="/static/dashboard.js"></script>
+</html>

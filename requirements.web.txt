@@ -1,0 +1,6 @@
+-r requirements.txt
+Flask>=3.1,<4
+openpyxl>=3.1,<4
+reportlab>=4,<5
+Pillow>=10
+opencv-python-headless>=4.8,<5
